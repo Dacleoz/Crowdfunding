@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Nessuno sponsor, nessun compromesso. Sostieni il festival e la scena DIY del Nord-Est.">
+  <title>Sostieni XXXXXX Fest</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header class="hero">
+      <p class="eyebrow">INDIPENDENTE. AUTOGESTITO. NOSTRO.</p>
+      <h1>DIVENTA SOSTENITORE DI <span>“<span data-event>XXXXXX Fest</span>”</span></h1>
+      <p class="intro">Nessuno sponsor, nessun compromesso. Solo scena e DIY. Ad oggi, per tirare su l'evento più pesante del Nord-Est, abbiamo raccolto:</p>
+      <p class="counter" id="counter" aria-label="Totale raccolto">€ 1.250</p>
+      <p class="eyebrow">IL VOSTRO SUPPORTO FA SUCCEDERE LE COSE.</p>
+    </header>
+
+    <section aria-labelledby="form-title">
+      <h2 id="form-title">VUOI FARNE PARTE?<br>CONTRIBUISCI ANCHE TU!</h2>
+      <p>Questo evento privato si regge solo sul supporto di chi ci crede. Scegli per quante persone vuoi contribuire (<span data-price>10 €</span> a sostenitore), lascia i vostri dati e sostieni il progetto!</p>
+      <noscript><p class="notice">Attiva JavaScript per compilare il form e calcolare il contributo.</p></noscript>
+
+      <form id="support-form">
+        <fieldset>
+          <legend><span class="step">01</span> Numero di sostenitori</legend>
+          <label for="count">In quanti volete contribuire?</label>
+          <select id="count" name="count"><option value="1">1 sostenitore</option></select>
+          <div class="total" aria-live="polite">Contributo totale <strong data-total>10 €</strong></div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">02</span> Dati di contatto</legend>
+          <label for="email">La tua email di contatto</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-help">
+          <p class="hint" id="email-help">Ti manderemo a questo indirizzo il link Telegram con tutte le info dell'evento una volta verificato il contributo.</p>
+          <label for="phone">Numero di telefono</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" required>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">03</span> Elenco sostenitori</legend>
+          <div id="supporters"></div>
+          <div class="supporter-actions">
+            <button class="button" id="remove-supporter" type="button" aria-label="Togli l'ultimo sostenitore" disabled>− TOGLI</button>
+            <button class="button" id="add-supporter" type="button" aria-label="Aggiungi sostenitore" disabled>+ AGGIUNGI</button>
+          </div>
+          <p class="hint">Da 1 a 20 sostenitori. Il “−” toglie l'ultimo.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">04</span> Modalità di contributo</legend>
+          <label for="method">Come preferisci contribuire?</label>
+          <select id="method" name="method">
+            <option value="paypal">PayPal</option>
+            <option value="bank">Bonifico bancario</option>
+            <option value="cash">A mano (incontriamoci)</option>
+          </select>
+
+          <fieldset class="payment" id="paypal">
+            <legend class="sr-only">Contributo con PayPal</legend>
+            <a class="button" id="paypal-link" target="_blank" rel="noopener noreferrer" aria-disabled="true">INVIA <span data-total>10 €</span> CON PAYPAL</a>
+            <p>Invia il contributo come <strong>Amici e Familiari</strong> (non serve scrivere alcuna causale). Dopo l'invio, torna qui, inserisci la mail usata su PayPal e clicca il tasto in fondo per mandarci i nomi.</p>
+            <label for="paypal-email">Email dell'account PayPal usato per l'invio</label>
+            <input id="paypal-email" name="paypalEmail" type="email" required aria-describedby="paypal-help">
+            <p class="hint" id="paypal-help">Ci serve per verificare manualmente il contributo, anche se è diversa dalla tua mail di contatto o se hai usato l'account di un'altra persona.</p>
+          </fieldset>
+
+          <fieldset class="payment" id="bank" hidden disabled>
+            <legend class="sr-only">Contributo con bonifico</legend>
+            <dl class="bank-details">
+              <div><dt>Intestatario</dt><dd id="bank-holder">[Nome Cognome]</dd><button type="button" class="copy" data-copy="bank-holder">COPIA INTESTATARIO</button></div>
+              <div><dt>IBAN</dt><dd id="bank-iban">[IT00…]</dd><button type="button" class="copy" data-copy="bank-iban">COPIA IBAN</button></div>
+              <div><dt>Importo</dt><dd data-total>10 €</dd></div>
+              <div><dt>Causale obbligatoria</dt><dd>Contributo <span data-event>XXXXXX Fest</span></dd></div>
+            </dl>
+            <p>Effettua il bonifico con questi dati, poi clicca il tasto qui sotto per inviarci i vostri nomi.</p>
+          </fieldset>
+
+          <fieldset class="payment" id="cash" hidden disabled>
+            <legend class="sr-only">Contributo di persona</legend>
+            <p>Preferisci contribuire di persona? Incontriamoci! Clicca qui sotto per scriverci su WhatsApp e metterci d'accordo, poi premi comunque il tasto in fondo per segnarci già i vostri nomi.</p>
+            <a class="button" id="whatsapp-link" target="_blank" rel="noopener noreferrer" aria-disabled="true">SCRIVICI SU WHATSAPP</a>
+          </fieldset>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">05</span> Privacy e invio</legend>
+          <label class="consent" for="privacy">
+            <input id="privacy" name="privacy" type="checkbox" required>
+            <span>Ho letto e accetto l'<a id="privacy-link" target="_blank" rel="noopener noreferrer" aria-disabled="true">informativa privacy</a> per la gestione dei dati relativi a questo evento privato.</span>
+          </label>
+          <button class="button primary" id="submit" type="submit" disabled>CONFERMA E INVIA I DATI</button>
+          <p class="hint">Si aprirà la tua app di posta con i dati già compilati. Ricordati di inviare l'email per completare la richiesta.</p>
+        </fieldset>
+      </form>
+    </section>
+
+    <section class="confirmation" id="confirmation" hidden aria-labelledby="thanks" tabindex="-1">
+      <p class="eyebrow">LA SCENA SIETE VOI.</p>
+      <h2 id="thanks">GRAZIE PER IL SUPPORTO!</h2>
+      <p>Completa l'invio nell'app di posta. Dopo aver ricevuto i dati, verificheremo il contributo entro 24/48 ore.</p>
+      <p>Essendo tutto gestito a mano in puro stile DIY, appena confermato riceverai una mail all'indirizzo che ci hai lasciato con il link al canale Telegram e tutte le info dell'evento.</p>
+      <label for="summary">Il riepilogo da inviare a <span id="recipient"></span></label>
+      <textarea id="summary" rows="12" readonly></textarea>
+      <button class="button" id="copy-summary" type="button">COPIA IL RIEPILOGO</button>
+      <p class="hint">L'app di posta non si è aperta? Copia il riepilogo e invialo all'indirizzo indicato. Puoi ancora modificare i dati nel form qui sopra.</p>
+    </section>
+    <footer>NESSUNO SPONSOR. NESSUN COMPROMESSO. SOLO SCENA E DIY.</footer>
+  </main>
+  <p id="status" class="status" role="status" hidden></p>
+</body>
+</html>
