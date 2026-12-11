@@ -3,7 +3,7 @@ const CONFIG = {
   collected: 1250,
   price: 10,
   recipientEmail: 'donazioni@defbitband.com',
-  paypalUrl: 'https://www.paypal.me/matteozamo',
+  paypalUrl: 'https://www.paypal.com/paypalme/defbitband',
   bankHolder: 'Tommaso Bolzonello',
   iban: 'IT92C0306912344100000100258',
   whatsappNumber: '393505015750',
@@ -169,7 +169,6 @@ selectElement('#copy-summary').addEventListener('click', () => {
   copyToClipboard(summaryTextarea.value);
 });
 
-// Un riepilogo precedente non deve sembrare aggiornato dopo una modifica.
 supportForm.addEventListener('input', hideConfirmation);
 supportForm.addEventListener('submit', (event) => {
   event.preventDefault();
