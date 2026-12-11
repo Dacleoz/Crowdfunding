@@ -1,14 +1,13 @@
-// MODIFICA QUI. Lascia vuoti i dati che non sono ancora disponibili.
 const CONFIG = {
-  eventName: 'XXXXXX Fest',
+  eventName: 'BORDER SLAM',
   collected: 1250,
   price: 10,
-  recipientEmail: '', // Email che riceverà i dati.
-  paypalUrl: '', // Link completo https://… (l'importo è indicato nella pagina).
-  bankHolder: '',
-  iban: '',
-  whatsappNumber: '', // Prefisso internazionale incluso, es. 393331234567.
-  privacyPdf: '', // Es. privacy.pdf, da aggiungere accanto a index.html.
+  recipientEmail: 'donazioni@defbitband.com',
+  paypalUrl: 'https://www.paypal.me/matteozamo',
+  bankHolder: 'Tommaso Bolzonello',
+  iban: 'IT92C0306912344100000100258',
+  whatsappNumber: '393505015750',
+  privacyPdf: '',
 };
 
 const selectElement = (selector) => document.querySelector(selector);
